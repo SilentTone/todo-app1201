@@ -95,3 +95,6 @@ jobs:
       - name: GitHub Pages にデプロイ
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: 公開 URL を Summary に書く
+        run: echo "公開しました：${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
+  
